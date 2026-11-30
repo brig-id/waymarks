@@ -1,6 +1,7 @@
-# brig·id lists
+# brig·id waymarks
 
-Lists that brig·id servers may choose to follow. Today, one:
+Waymarks: lists that brig·id servers may choose to follow, as a hiker follows the marks on
+the trees of a trail. Today, one:
 **multi-identity services** (spec `security-model.md` §8, `model.md` §4).
 
 A multi-identity service sees several identities of a person together, and so learns that
@@ -60,7 +61,7 @@ no entry in both lists, every field present.
 Nothing in this repository is read by servers until it is **published**: the workflow
 `publish` signs `multi-identity.json` with the project's key and puts the signed file at
 
-    https://brig-id.github.io/lists/multi-identity.jws
+    https://brig-id.github.io/waymarks/multi-identity.jws
 
 Publishing needs the approval of an owner of the organisation (the environment `signing`):
 merging an entry is not enough. The key's private half is a secret of that environment
