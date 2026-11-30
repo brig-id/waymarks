@@ -1,6 +1,6 @@
-# brig·id lists
+# brig·id waymarks
 
-Signed lists that brig·id servers may choose to follow. Read [README.md](README.md) first.
+Signed lists that brig·id servers may choose to follow: waymarks, which an operator may follow or not. Read [README.md](README.md) first.
 
 ## Rules
 
