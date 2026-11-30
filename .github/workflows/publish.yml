@@ -1,0 +1,53 @@
+name: Publish
+
+# Signs the list on main and publishes it. Started by hand; the job runs in
+# the environment `signing`, which only an owner of the organisation can
+# approve, and which alone holds the private key. Merging an entry publishes
+# nothing.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: publish
+  cancel-in-progress: false
+
+jobs:
+  sign:
+    name: Sign the list (owner's approval)
+    runs-on: ubuntu-latest
+    environment: signing
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: main
+          persist-credentials: false
+      - run: node scripts/check.mjs
+      # The version only grows: the run number of this workflow, which
+      # GitHub never gives twice.
+      - name: Sign
+        env:
+          LISTS_SIGNING_KEY: ${{ secrets.LISTS_SIGNING_KEY }}
+        run: |
+          mkdir -p site
+          node scripts/sign.mjs "$GITHUB_RUN_NUMBER" site/multi-identity.jws
+          node scripts/verify.mjs site/multi-identity.jws "$GITHUB_RUN_NUMBER"
+      - uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
+        with:
+          path: site
+
+  deploy:
+    name: Publish on GitHub Pages
+    needs: sign
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1

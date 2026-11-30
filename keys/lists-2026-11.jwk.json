@@ -1,0 +1,8 @@
+{
+  "kty": "OKP",
+  "crv": "Ed25519",
+  "x": "IQLKDDL0M4SYlOWe6o51xwXmG_vqqTb4cZOXPkjOizM",
+  "kid": "lists-2026-11",
+  "use": "sig",
+  "alg": "EdDSA"
+}
